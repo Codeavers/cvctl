@@ -1263,6 +1263,14 @@ func TestAgentPermanentFetchErrorsNotifyImmediately(t *testing.T) {
 			err:  &output.Error{Code: "E_INFRA_ARTIFACT", Message: "HTTP 401 reading manifest ghcr.io/org/infra", Hint: "check credentials"},
 		},
 		{
+			name: "artifact manifest decode",
+			err:  &output.Error{Code: "E_INFRA_ARTIFACT", Message: "reading manifest ghcr.io/org/infra: json: cannot unmarshal string into Go struct field Manifest.schemaVersion of type int64", Hint: "check the artifact reference"},
+		},
+		{
+			name: "artifact image decode",
+			err:  &output.Error{Code: "E_INFRA_ARTIFACT", Message: "reading artifact ghcr.io/org/infra: unexpected end of JSON input", Hint: "check the artifact reference"},
+		},
+		{
 			name: "artifact not contract",
 			err:  &output.Error{Code: "E_INFRA_ARTIFACT", Message: "artifact is not a cvctl contract", Hint: "publish it with cvctl publish"},
 		},

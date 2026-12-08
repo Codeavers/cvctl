@@ -534,11 +534,11 @@ func classifyFetchError(err error) (transient bool, host string) {
 			}
 			return false, ""
 		}
+		// "reading artifact"/"reading manifest" are left out: remote.Get already
+		// holds the manifest, so a non-HTTP error there is a decode failure.
 		for _, p := range []string{
 			"resolving ",
 			"pulling ",
-			"reading artifact ",
-			"reading manifest ",
 			"locating layer ",
 			"reading layer ",
 		} {
